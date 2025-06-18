@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solitaire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script src="script.js"></script>
+
+<div class="container">
+
+  <!-- Score Panel -->
+  <div id="score">
+    <div class="timer">
+      <button id="play-pause">
+        <i id="play">Play</i>
+        <i id="pause">Pause</i>
+      </button>
+      <label>Timer:</label>
+      <span>00:00</span>
+    </div>
+    <div class="move-count" data-moves="0">
+      <label>Moves:</label>
+      <span>0</span>
+    </div>
+    <div class="score" data-score="0">
+      <label>Score:</label>
+      <span>0</span>
+    </div>
+  </div>
+
+  <!-- Game Table -->
+  <div id="table">
+
+    <!-- Upper Row: Stock, Waste, Foundations -->
+    <div class="upper-row">
+
+      <!-- Stock pile -->
+      <div id="stock" class="stock pile" data-pile="stock">
+        <img src="images/cards/back.png" alt="Stock" class="card">
+      </div>
+
+      <!-- Waste pile -->
+      <div id="waste" class="waste pile" data-pile="waste">
+      </div>
+
+      <!-- Foundation piles -->
+      <ul id="fnd" class="fnd">
+        <li id="spades" class="spades pile" data-pile="spades" data-empty="true">
+        </li>
+        <li id="hearts" class="hearts pile" data-pile="hearts" data-empty="true">
+        </li>
+        <li id="diamonds" class="diamonds pile" data-pile="diamonds" data-empty="true">
+        </li>
+        <li id="clubs" class="clubs pile" data-pile="clubs" data-empty="true">
+        </li>
+      </ul>
+    </div>
+
+    <!-- Lower Row: Tableau -->
+    <div class="lower-row">
+      <ul id="tab" class="tab">
+        <li class="pile" data-pile="1"></li>
+        <li class="pile" data-pile="2"></li>
+        <li class="pile" data-pile="3"></li>
+        <li class="pile" data-pile="4"></li>
+        <li class="pile" data-pile="5"></li>
+        <li class="pile" data-pile="6"></li>
+        <li class="pile" data-pile="7"></li>
+      </ul>
+    </div>
+
+    <div class="all-cards">
+      <!-- Spades -->
+      <img src="images/cards/ace_spades.png" alt="Ace of Spades">
+      <img src="images/cards/two_spades.png" alt="Two of Spades">
+      <img src="images/cards/three_spades.png" alt="Three of Spades">
+      <img src="images/cards/four_spades.png" alt="Four of Spades">
+      <img src="images/cards/five_spades.png" alt="Five of Spades">
+      <img src="images/cards/six_spades.png" alt="Six of Spades">
+      <img src="images/cards/seven_spades.png" alt="Seven of Spades">
+      <img src="images/cards/eight_spades.png" alt="Eight of Spades">
+      <img src="images/cards/nine_spades.png" alt="Nine of Spades">
+      <img src="images/cards/ten_spades.png" alt="Ten of Spades">
+      <img src="images/cards/jack_spades.png" alt="Jack of Spades">
+      <img src="images/cards/queen_spades.png" alt="Queen of Spades">
+      <img src="images/cards/king_spades.png" alt="King of Spades">
+
+      <!-- Hearts -->
+      <img src="images/cards/ace_hearts.png" alt="Ace of Hearts">
+      <img src="images/cards/two_hearts.png" alt="Two of Hearts">
+      <img src="images/cards/three_hearts.png" alt="Three of Hearts">
+      <img src="images/cards/four_hearts.png" alt="Four of Hearts">
+      <img src="images/cards/five_hearts.png" alt="Five of Hearts">
+      <img src="images/cards/six_hearts.png" alt="Six of Hearts">
+      <img src="images/cards/seven_hearts.png" alt="Seven of Hearts">
+      <img src="images/cards/eight_hearts.png" alt="Eight of Hearts">
+      <img src="images/cards/nine_hearts.png" alt="Nine of Hearts">
+      <img src="images/cards/ten_hearts.png" alt="Ten of Hearts">
+      <img src="images/cards/jack_hearts.png" alt="Jack of Hearts">
+      <img src="images/cards/queen_hearts.png" alt="Queen of Hearts">
+      <img src="images/cards/king_hearts.png" alt="King of Hearts">
+
+      <!-- Diamonds -->
+      <img src="images/cards/ace_diamonds.png" alt="Ace of Diamonds">
+      <img src="images/cards/two_diamonds.png" alt="Two of Diamonds">
+      <img src="images/cards/three_diamonds.png" alt="Three of Diamonds">
+      <img src="images/cards/four_diamonds.png" alt="Four of Diamonds">
+      <img src="images/cards/five_diamonds.png" alt="Five of Diamonds">
+      <img src="images/cards/six_diamonds.png" alt="Six of Diamonds">
+      <img src="images/cards/seven_diamonds.png" alt="Seven of Diamonds">
+      <img src="images/cards/eight_diamonds.png" alt="Eight of Diamonds">
+      <img src="images/cards/nine_diamonds.png" alt="Nine of Diamonds">
+      <img src="images/cards/ten_diamonds.png" alt="Ten of Diamonds">
+      <img src="images/cards/jack_diamonds.png" alt="Jack of Diamonds">
+      <img src="images/cards/queen_diamonds.png" alt="Queen of Diamonds">
+      <img src="images/cards/king_diamonds.png" alt="King of Diamonds">
+
+      <!-- Clubs -->
+      <img src="images/cards/ace_clubs.png" alt="Ace of Clubs">
+      <img src="images/cards/two_clubs.png" alt="Two of Clubs">
+      <img src="images/cards/three_clubs.png" alt="Three of Clubs">
+      <img src="images/cards/four_clubs.png" alt="Four of Clubs">
+      <img src="images/cards/five_clubs.png" alt="Five of Clubs">
+      <img src="images/cards/six_clubs.png" alt="Six of Clubs">
+      <img src="images/cards/seven_clubs.png" alt="Seven of Clubs">
+      <img src="images/cards/eight_clubs.png" alt="Eight of Clubs">
+      <img src="images/cards/nine_clubs.png" alt="Nine of Clubs">
+      <img src="images/cards/ten_clubs.png" alt="Ten of Clubs">
+      <img src="images/cards/jack_clubs.png" alt="Jack of Clubs">
+      <img src="images/cards/queen_clubs.png" alt="Queen of Clubs">
+      <img src="images/cards/king_clubs.png" alt="King of Clubs">
+</div>
+
+  </div>
+</div>
+
+<!-- Confetti Animation Canvas -->
+<canvas id="confetti"></canvas>
+
+</body>
+</html>
